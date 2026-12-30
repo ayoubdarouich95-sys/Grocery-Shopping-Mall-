@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Freshly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p><strong>Free delivery</strong> on orders over $40</p></div>
+  <header class="header">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a>
+    <nav class="nav"><a href="index.html">Home</a><a class="active" href="shop.html">Shop</a><a href="recipes.html">Recipes</a><a href="wishlist.html">Wishlist</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
+    <div class="header-actions"><button class="icon-button" id="searchButton" aria-label="Search">⌕</button><button class="icon-button cart-button" id="cartButton" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button></div>
+  </header>
+  <main>
+    <section class="page-hero shop-page-hero">
+      <p class="eyebrow">The Freshly market</p>
+      <h1>Shop fresh.</h1>
+      <p>Quality groceries for everyday meals.</p>
+    </section>
+    <section class="products inner-products">
+      <div class="section-heading">
+        <div><p class="eyebrow">Choose your favorites</p><h2>All products</h2></div>
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="All">All</button>
+          <button class="filter-tab" data-filter="Fruits">Fruits</button>
+          <button class="filter-tab" data-filter="Vegetables">Vegetables</button>
+          <button class="filter-tab" data-filter="Dairy">Dairy</button>
+          <button class="filter-tab" data-filter="Bakery">Bakery</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><p>Fresh food, thoughtfully delivered.</p></footer>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true"><div class="cart-header"><h2>Your basket</h2><button id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div><button class="checkout-button" id="checkoutButton">Checkout</button></div></aside>
+  <div class="overlay" id="overlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>

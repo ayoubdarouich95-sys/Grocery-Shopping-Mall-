@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freshly — Local Market</title>
+  <meta name="description" content="Fresh groceries and local products delivered to your door.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <p><strong>Free delivery</strong> on orders over $40</p>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Freshly home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>freshly.</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchButton" aria-label="Search products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="icon-button cart-button" id="cartButton" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10h9.7l2-7H6"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="shop">
+      <div class="hero-content">
+        <p class="eyebrow">Fresh picks for every day</p>
+        <h1>Good food.<br><em>Made simple.</em></h1>
+        <p class="hero-copy">Discover fresh groceries and everyday essentials, carefully chosen from local producers.</p>
+        <a class="primary-button" href="#products">Shop now <span>→</span></a>
+      </div>
+      <div class="hero-visual" aria-label="Fresh market produce">
+        <div class="orange-circle"></div>
+        <img src="assets/hero.jpg" alt="Fresh vegetables at a local market">
+        <div class="fresh-card">
+          <span class="fresh-icon">✦</span>
+          <div><strong>100% fresh</strong><small>Picked today</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Store benefits">
+      <div><span class="trust-icon">◇</span><p><strong>Local produce</strong><small>Sourced from trusted farms</small></p></div>
+      <div><span class="trust-icon">↗</span><p><strong>Fast delivery</strong><small>At your door in 24 hours</small></p></div>
+      <div><span class="trust-icon">✓</span><p><strong>Freshness guaranteed</strong><small>Quality checked every day</small></p></div>
+      <div><span class="trust-icon">♡</span><p><strong>Friendly support</strong><small>Here whenever you need us</small></p></div>
+    </section>
+
+    <section class="categories" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Browse the store</p>
+          <h2>Shop by category</h2>
+        </div>
+        <a href="#products">View all <span>→</span></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Fruits">
+          <div class="category-image fruit"><img src="assets/fruit.jpg" alt="Fresh fruit"></div>
+          <span>Fruits</span><small>18 products</small>
+        </button>
+        <button class="category-card" data-category="Vegetables">
+          <div class="category-image vegetable"><img src="assets/vegetables.jpg" alt="Fresh vegetables"></div>
+          <span>Vegetables</span><small>24 products</small>
+        </button>
+        <button class="category-card" data-category="Dairy">
+          <div class="category-image dairy"><img src="assets/dairy.jpg" alt="Dairy products"></div>
+          <span>Dairy & eggs</span><small>12 products</small>
+        </button>
+        <button class="category-card" data-category="Bakery">
+          <div class="category-image bakery"><img src="assets/bread.jpg" alt="Fresh bakery"></div>
+          <span>Bakery</span><small>9 products</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Popular this week</p>
+          <h2>Fresh favorites</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Product filters">
+          <button class="filter-tab active" data-filter="All" role="tab">All</button>
+          <button class="filter-tab" data-filter="Fruits" role="tab">Fruits</button>
+          <button class="filter-tab" data-filter="Vegetables" role="tab">Vegetables</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="promise" id="about">
+      <p class="eyebrow">Why Freshly</p>
+      <h2>Freshness you can trust.</h2>
+      <div class="promise-grid">
+        <article><span>01</span><h3>Locally sourced</h3><p>We work with trusted local farms and producers.</p></article>
+        <article><span>02</span><h3>Carefully selected</h3><p>Every item is chosen for quality and freshness.</p></article>
+        <article><span>03</span><h3>Fast delivery</h3><p>From our store to your door in as little as 24 hours.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a>
+        <p class="footer-copy">Fresh food, thoughtfully delivered.</p>
+      </div>
+      <div class="footer-links">
+        <div><strong>Shop</strong><a href="shop.html">All products</a><a href="delivery.html">Delivery</a><a href="wishlist.html">Wishlist</a></div>
+        <div><strong>Discover</strong><a href="about.html">Our story</a><a href="journal.html">Journal</a><a href="recipes.html">Recipes</a></div>
+        <div><strong>Help</strong><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="account.html">My account</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Freshly Market</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+  </footer>
+
+  <div class="search-panel" id="searchPanel" aria-hidden="true">
+    <button class="close-search" id="closeSearch" aria-label="Close search">×</button>
+    <label for="searchInput">What are you looking for?</label>
+    <input id="searchInput" type="search" placeholder="Search products...">
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your basket</h2>
+      <button id="closeCart" aria-label="Close basket">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your basket is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="checkout-button" id="checkoutButton">Checkout</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

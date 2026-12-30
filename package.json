@@ -1,0 +1,17 @@
+{
+  "name": "freshly-mongodb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Freshly storefront with a MongoDB-backed API",
+  "main": "script.js",
+  "scripts": {
+    "start": "node script.js",
+    "dev": "node --watch script.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongo-mock": "^4.2.0",
+    "mongodb": "^8.0.0"
+  }
+}

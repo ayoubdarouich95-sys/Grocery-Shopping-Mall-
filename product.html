@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Freshly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p><strong>Free delivery</strong> on orders over $40</p></div>
+  <header class="header">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a>
+    <nav class="nav"><a href="index.html">Home</a><a class="active" href="shop.html">Shop</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="journal.html">Journal</a></nav>
+    <div class="page-actions"><a href="account.html">Account</a><a href="cart.html">Basket</a></div>
+  </header>
+  <main><section class="detail-section" id="productDetail"></section></main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><p>Fresh food, thoughtfully delivered.</p></footer>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true"><div class="cart-header"><h2>Your basket</h2><button id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div><a class="checkout-button" href="cart.html" style="display:grid;place-items:center;text-decoration:none">View basket</a></div></aside>
+  <div class="overlay" id="overlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>

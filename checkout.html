@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Freshly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p><strong>Secure checkout</strong></p></div>
+  <header class="header"><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav></header>
+  <main><section class="checkout-grid">
+    <form class="checkout-form" id="checkoutForm">
+      <h1>Checkout</h1>
+      <label>First name<input name="firstName" required placeholder="First name"></label><label>Last name<input name="lastName" required placeholder="Last name"></label>
+      <label class="full">Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label class="full">Delivery address<input name="address" required placeholder="Street address"></label>
+      <label>City<input name="city" required placeholder="City"></label><label>Postal code<input name="postalCode" required placeholder="Postal code"></label>
+      <fieldset class="payment-methods full">
+        <legend>Payment method</legend>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="Cash on delivery" checked>
+          <span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives.</small></span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="Card">
+          <span><strong>Debit or credit card</strong><small>Demo only — do not enter real card details.</small></span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="Mobile payment">
+          <span><strong>Mobile payment</strong><small>Pay securely through a mobile payment app.</small></span>
+        </label>
+        <p class="payment-warning">This is a school demonstration. No real payment will be processed.</p>
+      </fieldset>
+      <label class="full"><button class="checkout-button" type="submit">Place demo order</button></label>
+    </form>
+    <aside class="order-card"><h2>Order summary</h2><div class="summary-row"><span>Delivery</span><strong>Free</strong></div><div class="summary-row total"><span>Estimated total</span><strong>$28.75</strong></div></aside>
+  </section></main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><p>Fresh food, thoughtfully delivered.</p></footer>
+  <script>
+    document.getElementById("checkoutForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button[type='submit']");
+      const formData = new FormData(form);
+      const customer = Object.fromEntries(formData.entries());
+      const payment = formData.get("payment");
+      const items = JSON.parse(localStorage.getItem("freshlyCart") || "[]");
+      if (!items.length) {
+        alert("Your basket is empty.");
+        return;
+      }
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ customer, items, payment })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "The order could not be saved.");
+        localStorage.removeItem("freshlyCart");
+        alert(`Demo order placed successfully!\nOrder ID: ${result.orderId}\nNo real payment was processed.`);
+        window.location.href = "orders.html";
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Freshly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><p><strong>Free delivery</strong> on orders over $40</p></div>
+  <header class="header">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a>
+    <nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About us</a><a class="active" href="contact.html">Contact</a></nav>
+  </header>
+  <main>
+    <section class="contact-section">
+      <div class="contact-copy"><p class="eyebrow">Get in touch</p><h1>We'd love to hear from you.</h1><p>Questions, feedback, or bulk orders — send us a message.</p></div>
+      <form class="contact-form" id="contactForm">
+        <label>Name<input name="name" required placeholder="Your name"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Message<textarea name="message" required placeholder="How can we help?"></textarea></label>
+        <button class="checkout-button" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><p>Fresh food, thoughtfully delivered.</p></footer>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button[type='submit']");
+      const data = Object.fromEntries(new FormData(form).entries());
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "The message could not be saved.");
+        alert("Thank you! Your message has been received.");
+        form.reset();
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Job Application — Freshly</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><header class="header"><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><nav class="nav"><a href="careers.html">Careers</a><a href="about.html">About</a></nav></header><main><section class="contact-section"><div class="contact-copy"><p class="eyebrow">Application</p><h1>Tell us about yourself.</h1></div><form class="contact-form" id="applicationForm"><label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Cover message<textarea name="message" required></textarea></label><button class="checkout-button" type="submit">Submit application</button></form></section></main><footer><a class="brand" href="index.html"><span class="brand-mark">F</span><span>freshly.</span></a><p>Fresh food, thoughtfully delivered.</p></footer><script>
+document.getElementById("applicationForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button[type='submit']");
+  const data = Object.fromEntries(new FormData(form).entries());
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "The application could not be saved.");
+    alert("Demo application submitted.");
+    form.reset();
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+</script></body></html>
